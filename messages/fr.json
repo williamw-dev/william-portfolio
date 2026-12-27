@@ -71,6 +71,7 @@
   "certifications_description": "Cloud, orchestration et infrastructure — toutes vérifiables indépendamment sur Credly.",
   "cert_aws_architect": "AWS Solutions Architect Associate",
   "cert_aws_developer": "AWS Developer Associate",
+  "cert_aws_devops": "AWS Certified DevOps Engineer Professional",
   "cert_cka": "Certified Kubernetes Administrator",
   "cert_terraform": "HashiCorp Terraform Associate",
   "cert_ccna": "CCNA Switching, Routing & Wireless",

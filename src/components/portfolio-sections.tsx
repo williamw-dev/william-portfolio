@@ -427,6 +427,11 @@ function ExperienceTimeline({ children }: { children: React.ReactNode }) {
 const certifications = [
   { issuer: 'AWS', label: m.cert_aws_architect },
   { issuer: 'AWS', label: m.cert_aws_developer },
+  {
+    issuer: 'AWS',
+    label: m.cert_aws_devops,
+    href: 'https://www.credly.com/badges/ba46a26c-0209-4cd1-913c-d2688f0dc89c/public_url',
+  },
   { issuer: 'CNCF', label: m.cert_cka },
   { issuer: 'HC', label: m.cert_terraform },
   { issuer: 'CISCO', label: m.cert_ccna },
@@ -453,7 +458,7 @@ export function CertificationsSection() {
           </a>
         </div>
         <ul className="border-y-4 border-double">
-          {certifications.map(({ issuer, label }) => (
+          {certifications.map(({ issuer, label, href }) => (
             <li
               key={issuer + label()}
               className="grid grid-cols-[54px_1fr] items-center border-b border-dotted py-3 last:border-0"
@@ -461,7 +466,18 @@ export function CertificationsSection() {
               <span className="font-mono text-[8px] tracking-wider text-blue-500">
                 {issuer}
               </span>
-              <span className="text-xs">{label()}</span>
+              {href ? (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs hover:text-blue-500 hover:underline"
+                >
+                  {label()} <LuArrowUpRight className="inline" size={12} />
+                </a>
+              ) : (
+                <span className="text-xs">{label()}</span>
+              )}
             </li>
           ))}
         </ul>
